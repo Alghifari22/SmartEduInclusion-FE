@@ -3,6 +3,12 @@ import ProtectedRoute from "./components/ProtectedRoute";
 import { AuthProvider, useAuth } from "./context/AuthContext";
 import Login from "./pages/Login";
 import RoleDashboard from "./pages/RoleDashboard";
+import TeacherDashboard from "./pages/guru/Dashboard";
+import TeacherModules from "./pages/guru/Modul";
+import TeacherMaterials from "./pages/guru/Materi";
+import TeacherMaterialDetail from "./pages/guru/DetailMateri";
+import TeacherQuestions from "./pages/guru/SoalLatihan";
+import TeacherReport from "./pages/guru/Laporan";
 import Kelas from "./pages/staff-tu/Kelas";
 import Mapel from "./pages/staff-tu/Mapel";
 import Pengguna from "./pages/staff-tu/Pengguna";
@@ -65,10 +71,15 @@ export default function App() {
             path="/guru/dashboard"
             element={
               <RoleProtectedRoute role="Guru">
-                <RoleDashboard role="Guru" />
+                <TeacherDashboard />
               </RoleProtectedRoute>
             }
           />
+          <Route path="/guru/modul" element={<RoleProtectedRoute role="Guru"><TeacherModules /></RoleProtectedRoute>} />
+          <Route path="/guru/materi" element={<RoleProtectedRoute role="Guru"><TeacherMaterials /></RoleProtectedRoute>} />
+          <Route path="/guru/materi/:kodeMateri" element={<RoleProtectedRoute role="Guru"><TeacherMaterialDetail /></RoleProtectedRoute>} />
+          <Route path="/guru/soal-latihan" element={<RoleProtectedRoute role="Guru"><TeacherQuestions /></RoleProtectedRoute>} />
+          <Route path="/guru/laporan" element={<RoleProtectedRoute role="Guru"><TeacherReport /></RoleProtectedRoute>} />
           <Route
             path="/orang-tua/dashboard"
             element={

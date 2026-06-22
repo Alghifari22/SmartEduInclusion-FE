@@ -50,7 +50,10 @@ function FormField({ field, form, editing, onChange }) {
       {field.type === "textarea" && (
         <textarea value={value} onChange={(event) => onChange(field.name, event.target.value)} required={required} rows="3" className={className} />
       )}
-      {field.type !== "select" && field.type !== "textarea" && (
+      {field.type === "file" && (
+        <input type="file" accept={field.accept} onChange={(event) => onChange(field.name, event.target.files?.[0] ?? null)} className={className} />
+      )}
+      {field.type !== "select" && field.type !== "textarea" && field.type !== "file" && (
         <input
           type={field.type ?? "text"}
           value={value}

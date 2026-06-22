@@ -1,6 +1,7 @@
 import {
   BookOpen,
   ClipboardList,
+  FileBarChart,
   GraduationCap,
   Grid2X2,
   LogOut,
@@ -22,9 +23,10 @@ const menus = {
   ],
   Guru: [
     ["Beranda", Grid2X2, "/guru/dashboard"],
-    ["Kelas Saya", School],
-    ["Materi", BookOpen],
-    ["Tugas", ClipboardList],
+    ["Manajemen Modul", School, "/guru/modul"],
+    ["Manajemen Materi", BookOpen, "/guru/materi"],
+    ["Manajemen Soal Latihan", ClipboardList, "/guru/soal-latihan"],
+    ["Laporan", FileBarChart, "/guru/laporan"],
   ],
   Siswa: [
     ["Beranda", Grid2X2, "/siswa/dashboard"],

@@ -7,7 +7,7 @@ import { studentExercisesAPI } from "../../services/api";
 function imageUrl(path) {
   if (!path) return "";
   if (/^https?:\/\//i.test(path)) return path;
-  const backendUrl = import.meta.env.VITE_API_BASE_URL.replace(/\/api\/?$/, "");
+  const backendUrl = import.meta.env.VITE_API_BASE_URL.replace(/\/+$/, "");
   return `${backendUrl}/${String(path).replace(/^\/+/, "")}`;
 }
 
