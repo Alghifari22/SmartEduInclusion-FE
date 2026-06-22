@@ -44,6 +44,11 @@ export const studentDashboardAPI = {
   get: () => api.get("/dashboard/siswa"),
 };
 
+export const parentDashboardAPI = {
+  get: (idPengguna) =>
+    api.get(`/dashboard/orang-tua?id_pengguna=${idPengguna}`),
+};
+
 export const studentMaterialsAPI = {
   list: (params) => api.get("/siswa/materi", { params }),
   detail: (code) => api.get(`/materi/${code}/detail`),

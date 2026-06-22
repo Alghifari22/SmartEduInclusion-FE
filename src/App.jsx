@@ -19,6 +19,7 @@ import StudentDashboard from "./pages/siswa/Dashboard";
 import Latihan from "./pages/siswa/Latihan";
 import Materi from "./pages/siswa/Materi";
 import { getDashboardPath } from "./utils/roles";
+import ParentDashboard from "./pages/orang-tua/Dashboard";
 
 const studentRoutes = [
   ["/siswa/dashboard", <StudentDashboard />],
@@ -84,7 +85,7 @@ export default function App() {
             path="/orang-tua/dashboard"
             element={
               <RoleProtectedRoute role="Orang Tua">
-                <RoleDashboard role="Orang Tua" />
+                <ParentDashboard />
               </RoleProtectedRoute>
             }
           />

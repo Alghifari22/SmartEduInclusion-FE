@@ -34,11 +34,9 @@ const menus = {
     ["Tugas", ClipboardList, "/siswa/latihan"],
   ],
   "Orang Tua": [
-    ["Beranda", Grid2X2, "/orang-tua/dashboard"],
-    ["Perkembangan Anak", TrendingUp],
-    ["Kehadiran", ClipboardList],
-    ["Nilai", GraduationCap],
-  ],
+  ["Beranda", Grid2X2, "/orang-tua/dashboard"],
+  ["Perkembangan Anak", TrendingUp, "/orang-tua/dashboard"],
+],
 };
 
 export default function Sidebar({ role, open, onClose }) {
